@@ -1,0 +1,9 @@
+# First case • Adult hearing referrals
+
+One fictional outpatient ENT clinic in Massachusetts, October–December 2025. The reference date is December 31. The clinic draws adults from 100 living Synthea patients. Coverage remains in the upstream payer history. There are no payer quotas, billing decisions or authorization rules in this exercise.
+
+[Leeds Teaching Hospitals](https://www.leedsth.nhs.uk/services/ear-nose-and-throat/what-happens-in-clinic/) describes hearing tests before ENT review in some visits. This UK workflow supports the sequence only. [CMS audiology guidance](https://www.cms.gov/medicare/payment/fee-schedules/physician/audiology-services) describes US ordering and direct-access exceptions. Both consulted December 12, 2026. This example uses a referring physician's test order for every booked case. Direct access, triage decisions, declined referrals and payer-specific rules remain research topics.
+
+The exercise assigns a hearing concern without inferring a diagnosis from history. Five external physicians feed a single ENT team. The twenty deliberately selected examples include twelve returns to the referrer, four completed physician assistant follow-ups, two missed appointments, one cancellation and one intake pending at cutoff. These counts ensure branch coverage. They are not estimates of referral volume, attendance, staffing ratios or clinical need. Waits and appointment lengths are illustrative. No allergy, sinus, surgery or ongoing treatment pathways yet.
+
+Before tuning, obtain comparable US outpatient evidence for time from referral to attendance, referral conversion with a stated observation window, audiology use and follow-up. Keep pending cases separate from closed outcomes. Test integrity now by requiring zero broken links, time inversions, encounters for missed bookings or orders without an identified ordering clinician.

@@ -1,0 +1,83 @@
+# Progress
+
+Newest session first. See changes.md for file changes.
+
+## 2026-12-12 · First clean ENT cohort
+
+**Done**
+- Generated 100 living patients from pinned Synthea source. Added a standalone hearing workflow with 20 referrals and 11 CSV tables.
+- Checked three patient journeys, repeated the simulation and documented the [first run](docs/validation/first-run.md). All three tests passed.
+
+**Decisions**
+- Keep clinic events separate so the original patient history can be studied and reused.
+- Use five synthetic referrers because the five busiest baseline wellness providers covered only 14 distinct patients in the inspected sample.
+
+**Learned**
+- One coordinated booking can lead to two encounters. A missed booking can leave a valid order with no test.
+
+**Next**
+- Review R03, R11 and R01 together. Find US benchmarks for wait times and referral outcomes before tuning the examples.
+
+---
+
+## 2026-12-12 · Data quality reference
+
+**Done**
+- Saved the nine-point [data quality guide](docs/research/data-quality-guide.md) and linked it to the evidence review.
+
+**Decisions**
+- Keep the teaching examples in a separate guide so readers can revisit them alongside the research.
+
+**Learned**
+- A missing category can change a denial breakdown while leaving the underlying denial rate unchanged.
+
+**Next**
+- Define the ENT setting and verify the proposed denial exercise against posting rules.
+
+## 2026-12-11 · Data quality research
+
+**Done**
+- Reviewed US evidence on contact data, insurance, charges, denials and posting exceptions. Recorded sources and candidate exercises in docs/research/data-quality.md.
+
+**Decisions**
+- Keep proposed defects separate from documented workflows so learners can identify legitimate exceptions and avoid false positives.
+
+**Learned**
+- Coverage and payment choice can differ. A missing reporting category can coexist with a valid payer reason.
+
+**Next**
+- Define the ENT practice context and verify posting rules and prevalence before selecting scenarios.
+
+---
+
+## 2026-12-11 · Standalone project kickoff
+
+**Done**
+- Established the project scope, research priorities, validation process and release expectations in AGENTS.md. Started the change log.
+
+**Decisions**
+- Keep this project independent of the warehouse so anyone can reproduce it from public upstream source.
+- Start with ENT and research workflows before coding so generated records can be compared with evidence.
+- Analyze and refine each dataset before expanding scope so unrealistic relationships surface early.
+
+**Learned**
+- An allowed workflow gives us a possible event sequence. Estimating how often it occurs requires separate evidence.
+
+**Next**
+- Write an ENT discovery brief defining the clinic setting and population. Map hearing referrals as a first candidate and identify benchmarks for conversion, wait times and service mix.
+
+---
+
+## 2026-12-11 · ENT simulation feasibility
+
+**Done**
+- Inspected Synthea aa0772fb5 in the adjacent warehouse project, checked 998,403 claims and reviewed published hearing clinic workflows.
+
+**Decisions**
+- Recommend a separate specialty package around Synthea so patient histories stay reusable and clinic events can be tested independently.
+
+**Learned**
+- All referring provider IDs were empty. Every supervising provider ID matched the provider ID. The CSV exporter explains both patterns.
+
+**Next**
+- Prototype hearing referrals with separate appointments, orders, services and staff roles. Validate completed and incomplete episodes before expanding.
