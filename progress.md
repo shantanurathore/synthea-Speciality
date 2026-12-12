@@ -2,6 +2,22 @@
 
 Newest session first. See changes.md for file changes.
 
+## 2026-12-12 · First GitHub push
+
+**Done**
+- Published the generator, tests and documentation in commit 6390b23. Verified the remote main branch and three passing tests.
+
+**Decisions**
+- Preserve the original README introduction and keep generated files local so readers can reproduce the example from source.
+
+**Learned**
+- The existing repository already had an initial commit, so the project builds on that history.
+
+**Next**
+- Walk through R03, R11 and R01 before tuning the clinic assumptions.
+
+---
+
 ## 2026-12-12 · First clean ENT cohort
 
 **Done**

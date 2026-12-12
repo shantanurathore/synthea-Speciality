@@ -3,6 +3,7 @@
 Newest first. See [progress.md](progress.md) for decisions and next steps.
 
 ## 2026-12-12
+- Published the ENT prototype in 6390b23 and integrated setup instructions into the existing GitHub README.
 - Initialized local Git and excluded upstream downloads and generated data.
 - Added the pinned Synthea launcher, clinic configuration, Python hearing workflow and CSV tests.
 - Generated the local baseline and clean cohort. Added setup instructions, discovery notes, architecture walkthrough, table guide and validation report.
