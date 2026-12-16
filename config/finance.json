@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "gross_usd": {"air_only": 80, "air_bone": 120, "comprehensive": 180, "consult": 250, "follow_up": 140},
+  "annual_initial_denial_probability": [0.06, 0.14],
+  "annual_patient_payment_probability": [0.65, 0.90],
+  "patient_share": 0.20,
+  "decision_days": [7, 28],
+  "patient_payment_days": [5, 75]
+}

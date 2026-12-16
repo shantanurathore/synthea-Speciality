@@ -19,3 +19,7 @@ Start in data/clean/referrals.csv. Follow referral_id to episodes, then episode_
 20 referrals = 12 returned + 4 completed follow-ups + 2 no-shows + 1 cancellation + 1 pending. There are 19 initial bookings plus 4 follow-up bookings. Sixteen attended initial bookings produce 32 encounters. Four follow-up visits bring that to 36. Each of 16 tests has two provider roles, yielding 32 role rows.
 
 The three automated checks passed for table counts and keys, episode sequences and staff roles, and repeatable exports. A manual comparison found no baseline visit overlapping the first 90 minutes of any scheduled clinic slot. These checks cover this fixture only. Clinical realism, independent benchmarks, alternative seeds and payer behavior remain unvalidated.
+
+## PostgreSQL check • 2026-12-13
+
+Reused the baseline with the original seed and regenerated the clinic CSVs with procedure variants and encounter descriptions. Ran the README loader twice and tested a forced error before commit. The load checked each table against its CSV and the rollback left 20 referrals. All four Python tests passed. The journey query yielded five rows, including the two referrals without encounters. The 16 completed tests comprised five air-only, five air and bone, and six comprehensive examples. No CPT mapping supplied. No deliberate defects in the loaded data.

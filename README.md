@@ -29,3 +29,28 @@ The scripts replace generated CSVs in data/baseline/csv and data/clean. The test
 4. [Tests](tests/test_ent.py) read CSVs back and check the relationships. [Research assumptions](docs/research/ent-discovery.md) explain where the model needs evidence.
 
 Next, research referral conversion and wait times before expanding clinical services. Billing and [deliberate data quality exercises](docs/research/data-quality-guide.md) are deferred.
+
+## Explore in PostgreSQL
+
+Use PostgreSQL 16 with the psql client on your PATH. The database is independent of any warehouse. After generating both CSV sets, run the first command only for a new installation. Use a local PostgreSQL role with database creation privileges for setup. The loader uses local PostgreSQL authentication and accepts the standard PGUSER setting. It never stores a password.
+
+```sh
+createdb -h localhost -p 5432 synthea_speciality
+python3 src/load_postgres.py
+psql -X -h localhost -p 5432 -d synthea_speciality -f sql/patient_journeys.sql
+```
+
+The loader refreshes all 30 managed tables in one transaction. A successful reload replaces their contents, including manual edits. A failed import rolls back. Keep analytical work in separate views or tables. Do not use the managed schemas for other datasets.
+
+Open [the four exercises](sql/patient_journeys.sql) in a SQL editor. Compare R03, R11 and R01 before joining the history in synthea_baseline. See [database and coding notes](docs/data-dictionary/postgres.md) for row counts and the optional local CPT mapping.
+
+## Explore service charges and collections
+
+The full loader also builds the rcm schema from completed ENT encounters. Read the [assumptions](docs/research/finance.md) and [scenario comparison](docs/validation/finance.md). For another financial draw on the same cohort, change the seed in config/finance.json and run `python3 src/load_postgres.py --finance-only`.
+
+```sql
+TABLE rcm.annual_summary;
+SELECT * FROM rcm.balances WHERE open_balance > 0 ORDER BY open_balance DESC;
+SELECT date_trunc('month', paid_on::timestamp) AS month, source, sum(amount)
+FROM rcm.receipts GROUP BY 1, 2 ORDER BY 1, 2;
+```

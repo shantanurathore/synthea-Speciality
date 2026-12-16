@@ -2,6 +2,49 @@
 
 Newest session first. See changes.md for file changes.
 
+## 2026-12-15 · PostgreSQL and financial simulation release
+
+**Done**
+- Reviewed the pending changes and reran all eight tests. All passed.
+
+**Decisions**
+- Keep generated data local so readers can recreate it from the published scripts.
+
+**Learned**
+- The test suite checks the financial scenarios without reloading the database.
+
+**Next**
+- Inspect the ENT and financial tables in PostgreSQL.
+
+## 2026-12-13 · Financial simulation
+
+**Done**
+- Compared native adjustments with the baseline. Loaded ENT charges, payments, denials and balances into PostgreSQL and checked three financial seeds.
+
+**Decisions**
+- Isolate financial draws to preserve clinical histories and avoid detailed fee schedules.
+
+**Learned**
+- Native random adjustments changed the population and still left no aggregate unpaid balance. An open denial should stay visible until resolved.
+
+**Next**
+- Compare receipts by payment month with charges by service month and research realistic timing before scaling.
+
+## 2026-12-13 · PostgreSQL walkthrough
+
+**Done**
+- Loaded 18 baseline and 11 ENT tables. Verified three journeys in SQL and tested a failed refresh. Added descriptions, three hearing test variants and optional local CPT import.
+
+**Decisions**
+- Keep 20 referrals while the clinic offers one initial slot per weekday. Larger cohorts need realistic capacity and wait times.
+- Leave CPT values empty pending an authorized source so the repository stays reusable.
+
+**Learned**
+- A study can contain multiple images. The export had 501 instances for 426 study IDs.
+
+**Next**
+- Walk through the SQL exercises and research staffing and scheduling for a larger cohort.
+
 ## 2026-12-12 · First GitHub push
 
 **Done**

@@ -50,13 +50,22 @@ class HearingTest(unittest.TestCase):
             for row in rows:
                 self.assertTrue(row["id"])
                 for key, value in row.items():
-                    if key.endswith("_id"):
+                    if key.endswith("_id") and key != "mesh_id":
                         if key == "location_id" and row.get("team") == "external":
                             continue
                         self.assertIn(value, self.index[targets[key[:-3]]])
                     if key.endswith("_at") or key == "start":
                         self.assertLess(datetime.fromisoformat(value),
                                         datetime.fromisoformat("2026-01-01T00:00:00-05:00"))
+
+    def test_descriptions(self):
+        self.assertTrue(all(v["description"] for v in self.rows["encounters"]))
+        self.assertEqual({p["test_type"] for p in self.rows["procedures"]},
+                         {"comprehensive", "air_bone", "air_only"})
+        for p in self.rows["procedures"]:
+            self.assertTrue(p["description"])
+            self.assertEqual(p["mesh_id"], "D001299")
+            self.assertEqual(p["test_type"], self.index["orders"][p["order_id"]]["test_type"])
 
     def test_journeys(self):
         def linked(table, key, value):

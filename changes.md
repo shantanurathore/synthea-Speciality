@@ -2,6 +2,14 @@
 
 Newest first. See [progress.md](progress.md) for decisions and next steps.
 
+## 2026-12-15
+- Packaged the PostgreSQL and financial simulation changes together with their tests and walkthroughs.
+
+## 2026-12-13
+- Added a native adjustment trial, seeded ENT financial generator, rcm schema, financial refresh option, tests and comparison report.
+- Added the PostgreSQL loader, ENT schema, validation checks, coding notes and four SQL exercises.
+- Added encounter descriptions, hearing test variants and an optional local CPT mapping. Regenerated the clean dataset.
+
 ## 2026-12-12
 - Published the ENT prototype in 6390b23 and integrated setup instructions into the existing GitHub README.
 - Initialized local Git and excluded upstream downloads and generated data.

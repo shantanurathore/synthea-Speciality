@@ -15,9 +15,22 @@ def simulate(patients, config):
                        and p["BIRTHDATE"] <= f"{cutoff.year-18}-01-01"), key=lambda p: p["Id"])
     cohort = rng.sample(eligible, len(outcomes))
     tables = {}
+    # Explicit teaching scenarios, independent of patient demographics.
+    tests = [
+        ("comprehensive", "Air and bone hearing thresholds, speech reception and word recognition"),
+        ("air_bone", "Pure-tone hearing thresholds by air and bone conduction"),
+        ("air_only", "Pure-tone hearing thresholds by air conduction only"),
+    ]
+    descriptions = {
+        "audiology": "Outpatient hearing assessment by an audiologist",
+        "consult": "ENT evaluation of hearing concerns and review of the audiogram",
+        "follow_up": "Return visit with physician assistant to review hearing symptoms and care plan",
+    }
 
     def add(table, key, **fields):
         row = {"id": key}
+        if table == "encounters":
+            fields["description"] = descriptions[fields["kind"]]
         for field, value in fields.items():
             row[field] = value.isoformat() if isinstance(value, datetime) else value
         tables.setdefault(table, []).append(row)
@@ -49,8 +62,9 @@ def simulate(patients, config):
                  status="closed" if outcome in ("returned", "follow_up") else "open")
         if outcome == "pending":
             continue
+        variant, description = tests[n % len(tests)]
         order = add("orders", f"O{n:02}", episode_id=ep, ordering_id=pcp,
-                    ordered_at=received, service="audiogram")
+                    ordered_at=received, service="audiogram", test_type=variant)
         status = outcome if outcome in ("cancelled", "no_show") else "attended"
         appt = add("appointments", f"A{n:02}", episode_id=ep, location_id="MA1",
                    booked_at=received+timedelta(hours=1), scheduled_at=day, status=status)
@@ -59,7 +73,8 @@ def simulate(patients, config):
         test = add("encounters", f"V{n:02}A", appointment_id=appt, start=day,
                    kind="audiology", clinician_id="AUD1")
         proc = add("procedures", f"P{n:02}", encounter_id=test, order_id=order,
-                   performed_at=day+timedelta(minutes=5), service="audiogram")
+                   performed_at=day+timedelta(minutes=5), service="audiogram",
+                   test_type=variant, description=description, mesh_id="D001299")
         for role, clinician in [("ordering", pcp), ("rendering", "AUD1")]:
             add("service_providers", proc+"-"+role, procedure_id=proc, role=role,
                 provider_id=clinician)
